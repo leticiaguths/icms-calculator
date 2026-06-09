@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Kotlin_26_04</string>
+    <string name="formato_porcentagem">%1$.1f%%</string>
+</resources>

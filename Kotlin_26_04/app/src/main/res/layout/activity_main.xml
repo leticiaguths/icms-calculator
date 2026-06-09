@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:src="@drawable/mapa_brasil"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="Digite o Estado"
+                android:layout_marginLeft="8sp"
+                android:layout_marginTop="20sp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/textEstado"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Digite o Estado Aqui"
+                android:maxLength="2"
+                android:layout_marginBottom="15sp"
+                android:layout_marginLeft="8sp"
+                android:layout_marginRight="8sp"
+                android:textSize="15sp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="Digite o Valor da Mercadoria"
+                android:layout_margin="8sp"
+                android:textStyle="bold"/>
+
+            <EditText
+                android:id="@+id/textValor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Digite o Valor Aqui"
+                android:inputType="numberDecimal"
+                android:maxLength="2"
+                android:layout_marginBottom="15sp"
+                android:layout_marginLeft="8sp"
+                android:layout_marginRight="8sp"
+                android:textSize="15sp"/>
+
+        <LinearLayout
+            android:id="@+id/containerResultado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="8sp"
+            android:background="#3F8E6F"
+            android:orientation="vertical"
+            android:padding="16sp">
+
+            <TextView
+                android:id="@+id/porcentagem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Porcentagem do ICMS"
+                android:gravity="center"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:id="@+id/textPorcentagem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:gravity="center"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:layout_marginBottom="16sp"/> 
+            
+            <TextView
+                android:id="@+id/valorTotal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Valor total da mercadoria"
+                android:gravity="center"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:id="@+id/textValorTotal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="R$ 0,00"
+                android:gravity="center"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"/>
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnCalcular"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calcular"
+            android:layout_margin="8sp"
+            android:backgroundTint="#6A6BCA"/>
+
+    </LinearLayout>
+
+</ScrollView>
