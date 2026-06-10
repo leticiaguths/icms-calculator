@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">production-planning-control</string>
+    <string-array name="turnos_producao">
+        <item>Turno Matutino</item>
+        <item>Turno Vespertino</item>
+        <item>Turno Noturno</item>
+    </string-array>
+</resources>
