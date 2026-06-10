@@ -1,60 +1,77 @@
-# 📱 Calculadora de ICMS — Logística Industrial
+# 🏭 Projetos Mobile — Logística e Produção Industrial
 
-Este é um aplicativo Android desenvolvido em **Kotlin** que automatiza o cálculo do valor total de uma mercadoria considerando a alíquota interna de ICMS de cada estado brasileiro. O projeto simula um cenário real do setor de logística de uma indústria antes da emissão de notas fiscais.
-
----
-
-## 🎯 Objetivo do Projeto
-Desenvolver uma ferramenta mobile prática, segura e intuitiva para que a equipe de logística valide rapidamente o impacto do imposto estadual sobre o valor dos produtos vendidos.
+Este repositório reúne um conjunto de aplicativos Android desenvolvidos em **Kotlin** voltados para a automação, controle de processos e eficiência no ecossistema industrial. Os projetos simulam cenários reais que vão desde a validação fiscal até o monitoramento de linhas de fabricação em tempo real.
 
 ---
 
-## ⚙️ Regras de Negócio & Alíquotas
-O aplicativo utiliza uma estrutura condicional para mapear as alíquotas oficiais de ICMS da tabela fornecida e dos demais estados do território nacional:
-
-| Estados | Alíquota de ICMS |
-| :--- | :---: |
-| SC, ES, MS, RS | **17,0%** |
-| GO | **17,5%** |
-| SP, PR (e demais UFs gerais) | **18,0%** |
-| RJ | **20,0%** |
-
-### 🧮 Fórmula de Cálculo
-ValorTotal = ValorMercadoria + (ValorMercadoria * (PorcentagemICMS / 100))
+## 🛠️ Conteúdos Técnicos Gerais Trabalhados
+* **IDE:** Android Studio (2026)
+* **Linguagem:** Kotlin
+* **Arquiteturas de Layout:** `LinearLayout`, `ScrollView` e `ConstraintLayout` (posicionamento avançado)
+* **Componentes de UI:** `ImageView`, `TextView`, `EditText`, `Button`, `Spinner`
+* **Navegação e Fluxo:** Transmissão de dados entre telas via `Intent` com empacotamento de parâmetros (`putExtra`)
+* **Segurança de Código:** `Null Safety` (`toFloatOrNull()`, `toDoubleOrNull()`) para prevenção de crashes
+* **Formatação Padrão BR:** Manipulação de dados monetários com `NumberFormat` localizados para `pt-BR`
 
 ---
 
-## 📱 Telas e Funcionalidades
+## 📈 Projetos Integrados
 
-* **Captura Inteligente:** Recebe a sigla do estado e o valor bruto da mercadoria.
-* **Filtro Automático:** Transforma automaticamente o texto do estado em maiúsculo (`.uppercase()`) para evitar erros de digitação.
-* **Validação de Entrada (`Null Safety`):** Uso de `toDoubleOrNull()` para impedir que o aplicativo trave caso valores inválidos ou campos vazios sejam enviados.
+### 📱 1. Calculadora de ICMS (Logística Industrial)
+* **Objetivo:** Automatizar o cálculo do valor total de uma mercadoria considerando a alíquota interna de ICMS de cada estado brasileiro antes da emissão da nota fiscal.
+* **Layout Base:** `ScrollView` + `LinearLayout`
+* **Regras de Negócio & Alíquotas:**
+  * SC, ES, MS, RS: **17,0%**
+  * GO: **17,5%**
+  * SP, PR (e demais UFs): **18,0%**
+  * RJ: **20,0%**
 
----
-
-## 🚨 Desafios Extras Concluídos (Nível Intermediário)
-
-* **🔥 Desafio 1 — Estado Inválido:** Caso o usuário digite uma sigla que não exista, o sistema exibe um alerta informando "Estado inválido".
-* **🔥 Desafio 2 — Tratamento de Campos:** Implementação de travas de segurança que validam se os campos estão preenchidos de forma coerente antes de rodar o cálculo.
-* **🔥 Desafio 3 — Interface Dinâmica (Troca de Cores):** O painel de resultados altera sua cor de fundo dinamicamente de acordo com o imposto:
-  * **Verde** para alíquotas menores ou iguais a **17%**.
-  * **Vermelho** para alíquotas maiores (**17,5% e 18%**).
-
----
-
-## 🧠 Conteúdos Técnicos Trabalhados
-* Android Studio (Layout em XML estruturado com `ScrollView` e `LinearLayout`)
-* Componentes de UI (`ImageView`, `TextView`, `EditText`, `Button`)
-* Linguagem Kotlin
-* Estrutura Condicional `when`
-* Manipulação e formatação de dados monetários (`NumberFormat` para padrão pt-BR)
-* Gestão de strings e boas práticas com `strings.xml`
+#### 🚨 Desafios Extras Concluídos (Nível Intermediário)
+* **Validação de Estados:** Exibição de alertas pop-up informando "Estado inválido" caso a sigla digitada não exista.
+* **Interface Dinâmica (Feedback Visual):** O container de resultados altera sua cor de fundo dinamicamente:
+  * **Verde** para alíquotas econômicas (menores ou iguais a 17%).
+  * **Vermelho** para alíquotas elevadas (acima de 17%).
 
 ---
 
-## 🛠️ Como Executar o Projeto
+### 📱 2. Calculadora de Frete Industrial (Distribuição Logística)
+* **Objetivo:** Permitir ao setor de logística simular e calcular rapidamente o custo de frete e o preço final consolidado de uma entrega com base na região macroeconômica do Brasil.
+* **Layout Base:** Estrutura otimizada e limpa (Foco em dados corporativos, sem distrações visuais).
+* **Tabela de Alíquotas de Frete:**
+  * **Sul:** 5%
+  * **Sudeste:** 7%
+  * **Centro-Oeste:** 8%
+  * **Nordeste:** 10%
+  * **Norte:** 12%
 
-1. Faça o clone ou baixe o repositório.
-2. Abra o projeto no **Android Studio**.
-3. Aguarde a sincronização do Gradle.
-4. Execute o app em um emulador ou dispositivo físico clicando no botão **Run (Play)**.
+#### 🧮 Fórmulas Aplicadas
+* $ValorFrete = ValorMercadoria \times PercentualRegiao$
+* $ValorTotal = ValorMercadoria + ValorFrete$
+
+---
+
+### 📱 3. Controle de Produção Industrial (Duas Telas - Intent)
+* **Objetivo:** Substituir relatórios em papel por um sistema mobile ágil de input de dados de manufatura, gerando relatórios de eficiência e indicadores de rejeição instantâneos para supervisores.
+* **Requisito Obrigatório de Layout:** Interface 100% estruturada em **`ConstraintLayout`**, aplicando alinhamentos estritos e margens responsivas sem layouts lineares principais.
+
+#### 🔄 Fluxo de Navegação (Duas Activities)
+1. **Tela 1 — Registro da Produção:** O operador insere o Nome da Máquina, Quantidade Produzida, Peças Rejeitadas e seleciona o Turno de Produção através de um componente `Spinner`. Ao disparar o cálculo, as regras de negócio entram em ação.
+2. **Tela 2 — Relatório de Produção:** Os dados consolidados são repassados por meio de uma `Intent` com parâmetros e exibidos em uma tela exclusiva de fechamento de relatório.
+
+#### 📊 Regras de Negócio e Indicadores de Qualidade
+* **Peças Aprovadas:** $Produzidas - Rejeitadas$
+* **Percentual de Rejeição:** $\frac{Rejeitadas \times 100}{Produzidas}$
+* **Classificação de Situação (KPI de Qualidade):**
+  * Até 3% de rejeição $\rightarrow$ **Excelente**
+  * Até 7% de rejeição $\rightarrow$ **Atenção**
+  * Acima de 7% de rejeição $\rightarrow$ **Crítica**
+
+---
+
+## 🛠️ Como Executar Qualquer um dos Projetos
+
+1. Faça o clone deste repositório para sua máquina local.
+2. Abra o **Android Studio** e importe a pasta do projeto correspondente.
+3. Aguarde a indexação e sincronização dos arquivos do **Gradle**.
+4. Certifique-se de que as Activities secundárias estão devidamente registradas no arquivo `AndroidManifest.xml`.
+5. Execute o aplicativo em um emulador cadastrado (ex: Pixel 8) ou dispositivo físico conectado clicando no botão **Run (Play)**.
